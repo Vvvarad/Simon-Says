@@ -1,3 +1,58 @@
+
+h1, h2 {
+    color: #111 !important;
+    -webkit-text-fill-color: #111 !important;
+    text-shadow: 0 2px 8px #000a, 0 0px 24px #0004, 0 1px 0 #222, 0 0 2px #000;
+}       
+
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    background: radial-gradient(circle at 60% 20%, #e0e7ff 0%, #f8fafc 60%, #fff 100%);
+    opacity: 0.7;
+    animation: bgMove 8s linear infinite alternate;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+.btn::after {
+    content: "";
+    position: absolute;
+    top: -10px; left: -10px; right: -10px; bottom: -10px;
+    border-radius: 40px;
+    box-shadow: 0 0 32px 8px rgba(0,0,0,0.08);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+.btn:hover::after {
+    opacity: 1;
+    box-shadow: 0 0 48px 16px rgba(0,0,0,0.18);
+}
+
+h1, h2 {
+    text-shadow: 0 2px 8px #e0e7ff, 0 0px 24px #fff7;
+    background: linear-gradient(90deg, #4776e6 0%, #f9d423 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+.btn, .btn-container, h1, h2 {
+    animation: fadeIn 1.2s cubic-bezier(.77,0,.175,1) both;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(24px) scale(0.98); }
+    100% { opacity: 1; transform: none; }
+}
 body{
     text-align: center;
     
